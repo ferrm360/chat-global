@@ -1,0 +1,298 @@
+/* Layout general */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #1f2933, #020617 55%);
+  color: #e5e7eb;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;   /* <- antes era space-between */
+  gap: 40px;                     /* separa el brand del login/nav */
+  padding: 16px 32px;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 28px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;  /* ya no pegado al borde derecho */
+  gap: 6px;
+}
+
+
+.auth-box {
+  position: relative;
+  z-index: 100;   /* para que el popup quede por encima del header */
+}
+
+
+.main-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  font-size: 14px;
+  text-decoration: none;
+  color: #e5e7eb;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  border-color: rgba(148, 163, 184, 0.8);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+/* Main / tarjetas */
+.app-main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 20px 24px 22px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card-home ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+.home-tip {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #a5b4fc;
+}
+
+/* Chat */
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.chip-user,
+.chip-guest {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+.chip-guest {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.7);
+}
+
+/* Lista de mensajes */
+.messages-list {
+  margin-top: 14px;
+  height: 320px;
+  overflow-y: auto;
+  padding: 10px 10px 6px;
+  border-radius: 14px;
+  background: radial-gradient(circle at top left, #0f172a, #020617 60%);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+}
+
+.message-item {
+  max-width: 80%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 2px;
+  opacity: 0.8;
+}
+
+.message-author {
+  font-weight: 600;
+}
+
+.message-text {
+  white-space: pre-wrap;
+}
+
+/* Burbujas: mías vs otras */
+.message-mine {
+  margin-left: auto;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #f9fafb;
+}
+
+.message-other {
+  margin-right: auto;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+}
+
+/* Estado chat */
+.chat-status-row {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  min-height: 20px;
+}
+
+.typing-indicator {
+  font-size: 13px;
+  color: #a5b4fc;
+}
+
+.error-text {
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+/* Formulario mensaje */
+.message-form {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.input-message {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.input-message:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4);
+}
+
+/* Botones */
+.btn {
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.05s ease, box-shadow 0.1s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #22c55e);
+  color: #f9fafb;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  color: #f9fafb;
+  box-shadow: 0 8px 20px rgba(248, 113, 113, 0.4);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-clear {
+  margin-top: 8px;
+}
+
+/* Perfil */
+.card-profile .profile-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+}
+
+.card-profile .profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-label {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.profile-value {
+  font-size: 14px;
+}
+
+/* Text helpers */
+.hint-text {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Footer */
+.app-footer {
+  padding: 10px 24px 16px;
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}

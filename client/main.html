@@ -1,0 +1,141 @@
+<!-- /client/main.html -->
+<head>
+  <title>Chat Global - Meteor</title>
+</head>
+
+<body>
+  {{> MainLayout}}
+</body>
+
+<template name="MainLayout">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">💬</span>
+        <div>
+          <h1 class="brand-title">Chat Global en Tiempo Real</h1>
+          <p class="brand-subtitle">Meteor.js • Blaze • FlowRouter • Métodos seguros</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="auth-box">
+          {{> loginButtons}}
+        </div>
+
+        <nav class="main-nav">
+          <a href="{{pathFor 'home'}}" class="nav-link">Inicio</a>
+          <a href="{{pathFor 'chat'}}" class="nav-link">Chat</a>
+          <a href="{{pathFor 'perfil'}}" class="nav-link">Perfil</a>
+        </nav>
+      </div>
+    </header>
+
+<main class="app-main">
+  {{> Template.dynamic template=currentPage}}
+</main>
+
+
+    <footer class="app-footer">
+      <span>Ejemplo educativo de Meteor.js – chat-global</span>
+    </footer>
+  </div>
+</template>
+
+<template name="HomePage">
+  <section class="card card-home">
+    <h2>Bienvenido 👋</h2>
+    <p>
+      Este proyecto es un <strong>chat global en tiempo real</strong> construido con:
+    </p>
+    <ul>
+      <li>Colecciones reactivas (Messages, TypingStatus)</li>
+      <li>Publicaciones con filtro (últimos 50 mensajes)</li>
+      <li>Métodos seguros con validación en el servidor</li>
+      <li>Indicador de “usuario escribiendo…”</li>
+      <li>Auto-scroll reactivo cuando llegan mensajes</li>
+      <li>Roles simples: solo <code>admin</code> limpia el chat</li>
+    </ul>
+
+    <p class="home-tip">
+      💡 Tip: crea un usuario con <code>username = admin</code> para probar el botón
+      <strong>“Limpiar chat”</strong>.
+    </p>
+  </section>
+</template>
+
+
+
+<template name="ChatPage">
+  <section class="card card-chat">
+    <div class="card-header-row">
+      <h2>Chat Global</h2>
+      {{#if currentUser}}
+        <span class="chip-user">Conectado como <strong>{{currentUser.username}}</strong></span>
+      {{else}}
+        <span class="chip-guest">Inicia sesión para participar</span>
+      {{/if}}
+    </div>
+
+    <div id="messagesList" class="messages-list">
+      {{#each messages}}
+        <div class="message-item {{#if isMine userId}}message-mine{{else}}message-other{{/if}}">
+          <div class="message-meta">
+            <span class="message-author">{{username}}</span>
+            <span class="message-time">{{formatTime createdAt}}</span>
+          </div>
+          <div class="message-text">
+            {{texto}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    <div class="chat-status-row">
+      <span class="typing-indicator">{{typingText}}</span>
+
+      {{#if errorMessage}}
+        <span class="error-text">{{errorMessage}}</span>
+      {{/if}}
+    </div>
+
+    {{#if currentUser}}
+      <form id="newMessageForm" class="message-form">
+        <input
+          type="text"
+          id="newMessageInput"
+          class="input-message"
+          placeholder="Escribe tu mensaje y presiona Enter…"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Enviar</button>
+      </form>
+
+      {{#if isAdmin}}
+        <button id="clearChatBtn" class="btn btn-danger btn-clear">
+          Limpiar chat (solo admin)
+        </button>
+      {{/if}}
+    {{else}}
+      <p class="hint-text">Inicia sesión para poder enviar mensajes.</p>
+    {{/if}}
+  </section>
+</template>
+
+<template name="PerfilPage">
+  <section class="card card-profile">
+    <h2>Tu perfil</h2>
+    {{#if currentUser}}
+      <div class="profile-row">
+        <span class="profile-label">Usuario</span>
+        <span class="profile-value">{{currentUser.username}}</span>
+      </div>
+      <div class="profile-row">
+        <span class="profile-label">Email</span>
+        <span class="profile-value">{{primaryEmail currentUser}}</span>
+      </div>
+    {{else}}
+      <p class="hint-text">Inicia sesión para ver tu perfil.</p>
+    {{/if}}
+  </section>
+</template>
